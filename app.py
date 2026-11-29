@@ -425,6 +425,12 @@ def toggle_watchlist(req: WatchlistToggleRequest, username: str = Query(...), db
         db.commit()
         return {"in_watchlist": True, "message": f"Added '{movie.title}' to My List"}
 
+# ----------------- HEALTH CHECK -----------------
+
+@app.get("/api/health")
+def health_check():
+    return {"status": "online", "platform": "BEYOONEEK OTT"}
+
 # ----------------- STATIC ASSETS & ROOT SPA -----------------
 
 # Mount static folder and direct asset subdirectories
